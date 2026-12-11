@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015429-4C9E-AnholcerUnicyclicGlobalCoalitionNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ belong to any of the twenty unicyclic graph families specified below, and let $a$ be the central vertex designated by that family in Figures 3–5. Write $n=|V(G)|$ and let $N_G(a)$ be the open neighborhood of $a$. Conjecture 56 asserts that every such graph satisfies\n$$\n\\operatorname{GC}(G)=n-|N_G(a)|+1.\n$$\n\nA set is globally dominating if it dominates both $G$ and its complement on the same vertices. A set dominates a graph if each vertex outside the set has a neighbor in the set. Two disjoint sets are global coalition partners if each fails to be globally dominating and their union is globally dominating. A global coalition partition is a partition of the vertex set into nonempty blocks such that each block has a distinct partner in the same partition. The global coalition number $\\operatorname{GC}(G)$ is the maximum number of blocks in such a partition.",
+          "title": "Global coalition numbers of specified unicyclic graph families",
+          "value": "The conjecture asks for the exact global coalition number of each graph in twenty specified unicyclic families by testing whether a partition built from the designated center's open neighborhood attains the maximum."
+        },
+        "zh": {
+          "statement": "设 $G$ 属于下列二十个单圈图族之一，$a$ 是图 3 至图 5 为该图族指定的中心顶点。记 $n=|V(G)|$，以 $N_G(a)$ 表示 $a$ 的开放邻域。猜想 56 断言每个这样的图都满足\n$$\n\\operatorname{GC}(G)=n-|N_G(a)|+1.\n$$\n\n若一个顶点集同时支配 $G$ 和同一顶点集上的补图，则称它为全局支配集。支配一个图是指集合外的每个顶点都有集合内的邻点。若两个不相交的顶点集各自都不是全局支配集，而它们的并集是全局支配集，则称它们互为全局联盟伙伴。全局联盟划分是顶点集的一个非空块划分，其中每一块在同一划分中都有一个不同的伙伴块。全局联盟数 $\\operatorname{GC}(G)$ 是这类划分的最大块数。",
+          "title": "指定单圈图族的全局联盟数",
+          "value": "猜想涉及二十个指定的单圈图族。它询问用指定中心顶点的开放邻域构造的划分能否达到最大块数，从而确定各图的全局联盟数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Nazli Besharati",
+          "Doost Ali Mojdeh",
+          "Mohammad Reza Samadzadeh"
+        ],
+        "locator": "Section 7, Conjecture 56, page 29 of version 4. The graph families and their designated centers are specified in Section 5 and Figures 3–5.",
+        "path": "README.md",
+        "prior_credit": "Anholcer, Besharati, Mojdeh and Samadzadeh stated this conjecture in the cited version. Their Lemma 38 and Propositions 43, 48 and 52 supply the lower bound.",
+        "revision": "8586915b5005ba22538d5b94605dc69251c762e9",
+        "sha256": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f"
+      },
+      "state": "preparing",
+      "target_digest": "7c65de86981a2aaa4cfeba1680ec37dbf2ee3daf059ac8150d337cd4d93e676d"
+    }
+  }
 }
