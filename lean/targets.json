@@ -24,6 +24,30 @@
           "value": "猜想涉及二十个指定的单圈图族。它询问用指定中心顶点的开放邻域构造的划分能否达到最大块数，从而确定各图的全局联盟数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sole zero-child family is the four-cycle family numbered four. The six off-cycle center cases distinguish one child from at least two. Direct-leaf counts can be zero exactly away from the support set.",
+        "correspondence": {
+          "conclusion": "The frozen target requires an eligible partition of size given by the order minus the size of the designated center’s open neighborhood plus one, and bounds the size of every eligible partition by that value.",
+          "correspondence": "The finite labeled constructions represent the indicated families up to isomorphism taking root to root. Such an isomorphism preserves complement adjacency, coalition partitions and both cardinalities in the requested equality.",
+          "definitions": "Domination in the host and in its complement, disjoint partners, partitions on actual vertex subsets, and counts of actual vertices and blocks follow Section 1.1 and Definitions 1 and 2.",
+          "hypotheses": "Sections 5.1 through 5.3 specify the core cycle, the indicated center, the direct-leaf supports and the allowed child counts. Each positive leaf count can vary independently as specified by the dotted-line convention.",
+          "reviewer": "site-review-Y_cdcjm8IGAzxxpvQDoGi9yxe_EHXtKzll4904D00xw",
+          "scope": "The statement includes exactly the six five-cycle families, five four-cycle families, three triangles with center on the cycle, and six triangles with center off the cycle listed in Conjecture 56.",
+          "source_statement": "Conjecture 56 in Section 7 of version four of Global coalitions in graphs asserts one equality for every graph in the twenty indicated families with its designated center."
+        },
+        "dependencies": "The Lean source imports Mathlib and contains the complete graph construction and predicates. The paper contributes the family specifications and the lower bound. The claimed common upper bound is the open part.",
+        "domains": "The vertex type is finite and formed from disjoint finite index sets. Partitions range over sets of subsets of that type. All multiplicities and cardinalities are natural numbers.",
+        "evidence": {
+          "audit_sha256": "5fe760596f23b0e383dd2581c8831a47961ba9b539d1e4d79c200051d053c67d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8eab56bb2c33dba1b5f5b8b52986cbc06a3125e25f0584f3da0e9dd7d69e1b8b"
+        },
+        "nonvacuity": "Each conjunct has legal parameters at the smallest allowed child count and with one leaf at every specified parent. The source lower bound is realized by the open-neighborhood block and the remaining singleton blocks.",
+        "preparer": "site-publication-8586915b5005ba22538d5b94605dc69251c762e9",
+        "reviewer": "site-review-Y_cdcjm8IGAzxxpvQDoGi9yxe_EHXtKzll4904D00xw",
+        "source_sha256": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f",
+        "target_digest": "7c65de86981a2aaa4cfeba1680ec37dbf2ee3daf059ac8150d337cd4d93e676d"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -37,7 +61,7 @@
         "revision": "8586915b5005ba22538d5b94605dc69251c762e9",
         "sha256": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c65de86981a2aaa4cfeba1680ec37dbf2ee3daf059ac8150d337cd4d93e676d"
     }
   }
