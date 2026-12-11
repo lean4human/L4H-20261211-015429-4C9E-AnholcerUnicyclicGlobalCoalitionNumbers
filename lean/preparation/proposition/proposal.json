@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ belong to any of the twenty unicyclic graph families specified below, and let $a$ be the central vertex designated by that family in Figures 3–5. Write $n=|V(G)|$ and let $N_G(a)$ be the open neighborhood of $a$. Conjecture 56 asserts that every such graph satisfies\n$$\n\\operatorname{GC}(G)=n-|N_G(a)|+1.\n$$",
+      "id": "exact-maximum",
+      "lean_fragment": "      let bound := Nat.card Vertex - Nat.card {v : Vertex // G.Adj root v} + 1\n      (∃ blocks, isGCPartition blocks ∧ blockCount blocks = bound) ∧\n        (∀ blocks, isGCPartition blocks → blockCount blocks ≤ bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set is globally dominating if it dominates both $G$ and its complement on the same vertices. A set dominates a graph if each vertex outside the set has a neighbor in the set. Two disjoint sets are global coalition partners if each fails to be globally dominating and their union is globally dominating. A global coalition partition is a partition of the vertex set into nonempty blocks such that each block has a distinct partner in the same partition. The global coalition number $\\operatorname{GC}(G)$ is the maximum number of blocks in such a partition.",
+      "id": "global-domination",
+      "lean_fragment": "      let dominates (H : SimpleGraph Vertex) (S : Set Vertex) : Prop :=\n        ∀ v, v ∈ S ∨ ∃ w ∈ S, H.Adj v w\n      let globallyDominates (S : Set Vertex) : Prop :=\n        dominates G S ∧ dominates Gᶜ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set is globally dominating if it dominates both $G$ and its complement on the same vertices. A set dominates a graph if each vertex outside the set has a neighbor in the set. Two disjoint sets are global coalition partners if each fails to be globally dominating and their union is globally dominating. A global coalition partition is a partition of the vertex set into nonempty blocks such that each block has a distinct partner in the same partition. The global coalition number $\\operatorname{GC}(G)$ is the maximum number of blocks in such a partition.",
+      "id": "global-coalition-partition",
+      "lean_fragment": "      let isGCPartition (blocks : Set (Set Vertex)) : Prop :=\n        Setoid.IsPartition blocks ∧\n          ∀ A ∈ blocks, ∃ B ∈ blocks,\n            B ≠ A ∧ Disjoint A B ∧ ¬ globallyDominates A ∧\n              ¬ globallyDominates B ∧ globallyDominates (A ∪ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set is globally dominating if it dominates both $G$ and its complement on the same vertices. A set dominates a graph if each vertex outside the set has a neighbor in the set. Two disjoint sets are global coalition partners if each fails to be globally dominating and their union is globally dominating. A global coalition partition is a partition of the vertex set into nonempty blocks such that each block has a distinct partner in the same partition. The global coalition number $\\operatorname{GC}(G)$ is the maximum number of blocks in such a partition.",
+      "id": "partition-cardinality",
+      "lean_fragment": "      let blockCount (blocks : Set (Set Vertex)) : ℕ :=\n        Nat.card {A : Set Vertex // A ∈ blocks}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. Start with the indicated cycle and the off-cycle vertex $a$ when specified. Attach direct leaves exactly at the vertices in the listed support set, with an independently arbitrary positive number at each. A strong child of $a$ is an additional off-cycle vertex joined to $a$ and to its own independently arbitrary positive number of leaves. The strong children and all leaves are distinct. The cycle edges and specified attachment edges are the entire edge set. Write $k$ for the number of strong children.",
+      "id": "independent-family-parameters",
+      "lean_fragment": "  let family (cycleLength extraCenter : ℕ) (center : Fin (cycleLength + extraCenter))\n      (allowedChildCount : ℕ → Prop) (supports : Set (Fin (cycleLength + extraCenter))) : Prop :=\n    ∀ (k : ℕ) (directLeaves : Fin (cycleLength + extraCenter) → ℕ) (childLeaves : Fin k → ℕ),\n      allowedChildCount k →\n      (∀ i, 0 < directLeaves i ↔ i ∈ supports) →\n      (∀ j, 0 < childLeaves j) →\n      let Core := Fin (cycleLength + extraCenter)\n      let DirectLeaf := Σ i : Core, Fin (directLeaves i)\n      let ChildLeaf := Σ j : Fin k, Fin (childLeaves j)\n      let Vertex := Core ⊕ (Fin k ⊕ (DirectLeaf ⊕ ChildLeaf))\n      let root : Vertex := Sum.inl center",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. Start with the indicated cycle and the off-cycle vertex $a$ when specified. Attach direct leaves exactly at the vertices in the listed support set, with an independently arbitrary positive number at each. A strong child of $a$ is an additional off-cycle vertex joined to $a$ and to its own independently arbitrary positive number of leaves. The strong children and all leaves are distinct. The cycle edges and specified attachment edges are the entire edge set. Write $k$ for the number of strong children.\n\n- On the five-cycle $(a,b,c,d,e)$, take $k\\ge 1$. In order, the direct-leaf support sets for $U_{5_5},\\ldots,U_{5_{10}}$ are $\\varnothing,\\{a\\},\\{e\\},\\{a,e\\},\\{b,e\\},\\{a,b,e\\}$.\n- On the four-cycle $(a,b,c,d)$, the family $U_{4_4}$ has $k=0$ and support set $\\{a,b,d\\}$. The families $U_{4_7},\\ldots,U_{4_{10}}$ have $k\\ge 1$ and support sets $\\{d\\},\\{a,d\\},\\{b,d\\},\\{a,b,d\\}$, respectively.\n- On the triangle $(a,b,c)$, the families $U_{3_7},U_{3_8},U_{3_9}$ have $k\\ge 1$ and support sets $\\{a,c\\},\\{b,c\\},\\{a,b,c\\}$, respectively.\n- For the remaining triangle families, $a$ is outside the triangle and is joined to the triangle vertex $t$. The allowed $(k,\\text{support set})$ in each family is given below.",
+      "id": "graph-edges-and-root",
+      "lean_fragment": "      let root : Vertex := Sum.inl center\n      let orientedEdge (x y : Vertex) : Prop :=\n        match x, y with\n        | Sum.inl i, Sum.inl j =>\n            (i.val < cycleLength ∧ j.val < cycleLength ∧\n              (j.val = i.val + 1 ∨ (i.val + 1 = cycleLength ∧ j.val = 0))) ∨\n            (cycleLength ≤ i.val ∧ j.val = 0)\n        | Sum.inl i, Sum.inr (Sum.inl _) => i = center\n        | Sum.inl i, Sum.inr (Sum.inr (Sum.inl leaf)) => i = leaf.1\n        | Sum.inr (Sum.inl j), Sum.inr (Sum.inr (Sum.inr leaf)) => j = leaf.1\n        | _, _ => False\n      let G : SimpleGraph Vertex :=\n        { Adj := fun x y => x ≠ y ∧ (orientedEdge x y ∨ orientedEdge y x)\n          symm := ⟨by\n            intro x y h\n            exact ⟨Ne.symm h.1, h.2.elim Or.inr Or.inl⟩⟩\n          loopless := ⟨by\n            intro x h\n            exact h.1 rfl⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- On the five-cycle $(a,b,c,d,e)$, take $k\\ge 1$. In order, the direct-leaf support sets for $U_{5_5},\\ldots,U_{5_{10}}$ are $\\varnothing,\\{a\\},\\{e\\},\\{a,e\\},\\{b,e\\},\\{a,b,e\\}$.",
+      "id": "five-cycle-families",
+      "lean_fragment": "  family 5 0 0 (fun k => 1 ≤ k) ∅ ∧\n  family 5 0 0 (fun k => 1 ≤ k) {0} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {4} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {0, 4} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {1, 4} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {0, 1, 4} ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- On the four-cycle $(a,b,c,d)$, the family $U_{4_4}$ has $k=0$ and support set $\\{a,b,d\\}$. The families $U_{4_7},\\ldots,U_{4_{10}}$ have $k\\ge 1$ and support sets $\\{d\\},\\{a,d\\},\\{b,d\\},\\{a,b,d\\}$, respectively.",
+      "id": "four-cycle-families",
+      "lean_fragment": "  family 4 0 0 (fun k => k = 0) {0, 1, 3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {0, 3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {1, 3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {0, 1, 3} ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- On the triangle $(a,b,c)$, the families $U_{3_7},U_{3_8},U_{3_9}$ have $k\\ge 1$ and support sets $\\{a,c\\},\\{b,c\\},\\{a,b,c\\}$, respectively.",
+      "id": "triangle-with-center-on-cycle",
+      "lean_fragment": "  family 3 0 0 (fun k => 1 ≤ k) {0, 2} ∧\n  family 3 0 0 (fun k => 1 ≤ k) {1, 2} ∧\n  family 3 0 0 (fun k => 1 ≤ k) {0, 1, 2} ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For the remaining triangle families, $a$ is outside the triangle and is joined to the triangle vertex $t$. The allowed $(k,\\text{support set})$ in each family is given below.\n\n| Family | Strong children | Direct-leaf support set |\n| --- | --- | --- |\n| $U_{3_{11}}$ | $k=1$ | $\\{a\\}$ |\n| $U_{3_{12}}$ | $k\\ge 2$ | $\\varnothing$ |\n| $U_{3_{13}}$ | $k\\ge 2$ | $\\{a\\}$ |\n| $U_{3_{15}}$ | $k=1$ | $\\{a,t\\}$ |\n| $U_{3_{16}}$ | $k\\ge 2$ | $\\{t\\}$ |\n| $U_{3_{17}}$ | $k\\ge 2$ | $\\{a,t\\}$ |",
+      "id": "triangle-with-center-off-cycle",
+      "lean_fragment": "  -- Figure 5. Vertex a is off the triangle and attaches to vertex t at index zero.\n  family 3 1 3 (fun k => k = 1) {3} ∧\n  family 3 1 3 (fun k => 2 ≤ k) ∅ ∧\n  family 3 1 3 (fun k => 2 ≤ k) {3} ∧\n  family 3 1 3 (fun k => k = 1) {0, 3} ∧\n  family 3 1 3 (fun k => 2 ≤ k) {0} ∧\n  family 3 1 3 (fun k => 2 ≤ k) {0, 3}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8586915b5005ba22538d5b94605dc69251c762e9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition describes each graph family through finite vertex and edge constructions with independently varying leaf counts. It states the claimed exact maximum by requiring an eligible partition of the prescribed size and bounding the size of every eligible partition.",
+      "credit": "Marcin Anholcer, Nazli Besharati, Doost Ali Mojdeh and Mohammad Reza Samadzadeh state Conjecture 56 in version four of Global coalitions in graphs. Their Lemma 38 and Propositions 43, 48 and 52 establish the lower bound used in the conjecture.",
+      "motivation": "The paper constructs a global coalition partition from the open neighborhood of a designated center and the singleton vertices outside it. The size of that partition gives a lower bound. Conjecture 56 asks whether this construction attains the maximum in every graph belonging to the twenty listed families.",
+      "statement": "Let $G$ belong to any of the twenty unicyclic graph families specified below, and let $a$ be the central vertex designated by that family in Figures 3–5. Write $n=|V(G)|$ and let $N_G(a)$ be the open neighborhood of $a$. Conjecture 56 asserts that every such graph satisfies\n$$\n\\operatorname{GC}(G)=n-|N_G(a)|+1.\n$$\n\nA set is globally dominating if it dominates both $G$ and its complement on the same vertices. A set dominates a graph if each vertex outside the set has a neighbor in the set. Two disjoint sets are global coalition partners if each fails to be globally dominating and their union is globally dominating. A global coalition partition is a partition of the vertex set into nonempty blocks such that each block has a distinct partner in the same partition. The global coalition number $\\operatorname{GC}(G)$ is the maximum number of blocks in such a partition.",
+      "title": "Global coalition numbers of specified unicyclic graph families"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用有限顶点和明确的连边规则描述各图族，保留各处叶数独立变化的条件。命题要求有一个合格划分达到指定块数，并要求每个合格划分的块数至多为该值。",
+      "credit": "Marcin Anholcer、Nazli Besharati、Doost Ali Mojdeh 和 Mohammad Reza Samadzadeh 在《Global coalitions in graphs》第四版提出猜想五十六。论文的引理三十八和命题四十三、四十八、五十二给出该猜想所用的下界。",
+      "motivation": "论文把指定中心顶点的开放邻域作为一块，并把邻域之外的每个顶点各作一块，构造出全局联盟划分。这个划分的块数给出下界。猜想五十六询问它能否在所列二十个图族的每个图中达到最大块数。",
+      "statement": "设 $G$ 属于下列二十个单圈图族之一，$a$ 是图 3 至图 5 为该图族指定的中心顶点。记 $n=|V(G)|$，以 $N_G(a)$ 表示 $a$ 的开放邻域。猜想 56 断言每个这样的图都满足\n$$\n\\operatorname{GC}(G)=n-|N_G(a)|+1.\n$$\n\n若一个顶点集同时支配 $G$ 和同一顶点集上的补图，则称它为全局支配集。支配一个图是指集合外的每个顶点都有集合内的邻点。若两个不相交的顶点集各自都不是全局支配集，而它们的并集是全局支配集，则称它们互为全局联盟伙伴。全局联盟划分是顶点集的一个非空块划分，其中每一块在同一划分中都有一个不同的伙伴块。全局联盟数 $\\operatorname{GC}(G)$ 是这类划分的最大块数。",
+      "title": "指定单圈图族的全局联盟数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015429-4C9E-AnholcerUnicyclicGlobalCoalitionNumbers",
+  "review_scope": {
+    "boundary_cases": "The sole zero-child family is the four-cycle family numbered four. The six off-cycle center cases distinguish one child from at least two. Direct-leaf counts can be zero exactly away from the support set.",
+    "correspondence": {
+      "conclusion": "The frozen target requires an eligible partition of size given by the order minus the size of the designated center’s open neighborhood plus one, and bounds the size of every eligible partition by that value.",
+      "correspondence": "The finite labeled constructions represent the indicated families up to isomorphism taking root to root. Such an isomorphism preserves complement adjacency, coalition partitions and both cardinalities in the requested equality.",
+      "definitions": "Domination in the host and in its complement, disjoint partners, partitions on actual vertex subsets, and counts of actual vertices and blocks follow Section 1.1 and Definitions 1 and 2.",
+      "hypotheses": "Sections 5.1 through 5.3 specify the core cycle, the indicated center, the direct-leaf supports and the allowed child counts. Each positive leaf count can vary independently as specified by the dotted-line convention.",
+      "reviewer": "site-review-Y_cdcjm8IGAzxxpvQDoGi9yxe_EHXtKzll4904D00xw",
+      "scope": "The statement includes exactly the six five-cycle families, five four-cycle families, three triangles with center on the cycle, and six triangles with center off the cycle listed in Conjecture 56.",
+      "source_statement": "Conjecture 56 in Section 7 of version four of Global coalitions in graphs asserts one equality for every graph in the twenty indicated families with its designated center."
+    },
+    "dependencies": "The Lean source imports Mathlib and contains the complete graph construction and predicates. The paper contributes the family specifications and the lower bound. The claimed common upper bound is the open part.",
+    "domains": "The vertex type is finite and formed from disjoint finite index sets. Partitions range over sets of subsets of that type. All multiplicities and cardinalities are natural numbers.",
+    "nonvacuity": "Each conjunct has legal parameters at the smallest allowed child count and with one leaf at every specified parent. The source lower bound is realized by the open-neighborhood block and the remaining singleton blocks.",
+    "preparer": "site-publication-8586915b5005ba22538d5b94605dc69251c762e9",
+    "reviewer": "site-review-Y_cdcjm8IGAzxxpvQDoGi9yxe_EHXtKzll4904D00xw",
+    "source_sha256": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f",
+    "target_digest": "7c65de86981a2aaa4cfeba1680ec37dbf2ee3daf059ac8150d337cd4d93e676d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Nazli Besharati",
+      "Doost Ali Mojdeh",
+      "Mohammad Reza Samadzadeh"
+    ],
+    "locator": "Section 7, Conjecture 56, page 29 of version 4. The graph families and their designated centers are specified in Section 5 and Figures 3–5.",
+    "path": "README.md",
+    "prior_credit": "Anholcer, Besharati, Mojdeh and Samadzadeh stated this conjecture in the cited version. Their Lemma 38 and Propositions 43, 48 and 52 supply the lower bound.",
+    "revision": "8586915b5005ba22538d5b94605dc69251c762e9",
+    "sha256": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f"
+  },
+  "source_digest": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f",
+  "sources": {
+    "README.md": {
+      "sha256": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let family (cycleLength extraCenter : ℕ) (center : Fin (cycleLength + extraCenter))\n      (allowedChildCount : ℕ → Prop) (supports : Set (Fin (cycleLength + extraCenter))) : Prop :=\n    ∀ (k : ℕ) (directLeaves : Fin (cycleLength + extraCenter) → ℕ) (childLeaves : Fin k → ℕ),\n      allowedChildCount k →\n      (∀ i, 0 < directLeaves i ↔ i ∈ supports) →\n      (∀ j, 0 < childLeaves j) →\n      let Core := Fin (cycleLength + extraCenter)\n      let DirectLeaf := Σ i : Core, Fin (directLeaves i)\n      let ChildLeaf := Σ j : Fin k, Fin (childLeaves j)\n      let Vertex := Core ⊕ (Fin k ⊕ (DirectLeaf ⊕ ChildLeaf))\n      let root : Vertex := Sum.inl center\n      let orientedEdge (x y : Vertex) : Prop :=\n        match x, y with\n        | Sum.inl i, Sum.inl j =>\n            (i.val < cycleLength ∧ j.val < cycleLength ∧\n              (j.val = i.val + 1 ∨ (i.val + 1 = cycleLength ∧ j.val = 0))) ∨\n            (cycleLength ≤ i.val ∧ j.val = 0)\n        | Sum.inl i, Sum.inr (Sum.inl _) => i = center\n        | Sum.inl i, Sum.inr (Sum.inr (Sum.inl leaf)) => i = leaf.1\n        | Sum.inr (Sum.inl j), Sum.inr (Sum.inr (Sum.inr leaf)) => j = leaf.1\n        | _, _ => False\n      let G : SimpleGraph Vertex :=\n        { Adj := fun x y => x ≠ y ∧ (orientedEdge x y ∨ orientedEdge y x)\n          symm := ⟨by\n            intro x y h\n            exact ⟨Ne.symm h.1, h.2.elim Or.inr Or.inl⟩⟩\n          loopless := ⟨by\n            intro x h\n            exact h.1 rfl⟩ }\n      let dominates (H : SimpleGraph Vertex) (S : Set Vertex) : Prop :=\n        ∀ v, v ∈ S ∨ ∃ w ∈ S, H.Adj v w\n      let globallyDominates (S : Set Vertex) : Prop :=\n        dominates G S ∧ dominates Gᶜ S\n      let isGCPartition (blocks : Set (Set Vertex)) : Prop :=\n        Setoid.IsPartition blocks ∧\n          ∀ A ∈ blocks, ∃ B ∈ blocks,\n            B ≠ A ∧ Disjoint A B ∧ ¬ globallyDominates A ∧\n              ¬ globallyDominates B ∧ globallyDominates (A ∪ B)\n      let blockCount (blocks : Set (Set Vertex)) : ℕ :=\n        Nat.card {A : Set Vertex // A ∈ blocks}\n      let bound := Nat.card Vertex - Nat.card {v : Vertex // G.Adj root v} + 1\n      (∃ blocks, isGCPartition blocks ∧ blockCount blocks = bound) ∧\n        (∀ blocks, isGCPartition blocks → blockCount blocks ≤ bound)\n  -- Figure 3. The cycle vertices are a, b, c, d, e in order.\n  family 5 0 0 (fun k => 1 ≤ k) ∅ ∧\n  family 5 0 0 (fun k => 1 ≤ k) {0} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {4} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {0, 4} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {1, 4} ∧\n  family 5 0 0 (fun k => 1 ≤ k) {0, 1, 4} ∧\n  -- Figure 4. The cycle vertices are a, b, c, d in order.\n  family 4 0 0 (fun k => k = 0) {0, 1, 3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {0, 3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {1, 3} ∧\n  family 4 0 0 (fun k => 1 ≤ k) {0, 1, 3} ∧\n  -- Figure 5. The cycle vertices are a, b, c in order.\n  family 3 0 0 (fun k => 1 ≤ k) {0, 2} ∧\n  family 3 0 0 (fun k => 1 ≤ k) {1, 2} ∧\n  family 3 0 0 (fun k => 1 ≤ k) {0, 1, 2} ∧\n  -- Figure 5. Vertex a is off the triangle and attaches to vertex t at index zero.\n  family 3 1 3 (fun k => k = 1) {3} ∧\n  family 3 1 3 (fun k => 2 ≤ k) ∅ ∧\n  family 3 1 3 (fun k => 2 ≤ k) {3} ∧\n  family 3 1 3 (fun k => k = 1) {0, 3} ∧\n  family 3 1 3 (fun k => 2 ≤ k) {0} ∧\n  family 3 1 3 (fun k => 2 ≤ k) {0, 3}\n",
+    "state": "preparing",
+    "target_digest": "7c65de86981a2aaa4cfeba1680ec37dbf2ee3daf059ac8150d337cd4d93e676d"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The loopless adjacency excludes the root from its open neighborhood. The neighborhood is a subtype of the finite vertex type, so natural subtraction has its ordinary counting meaning.",
+      "clause": "exact-maximum",
+      "conclusion": "One partition attains the proposed count and every eligible partition has at most that count. Together these assert the exact maximum.",
+      "definitions": "The vertex cardinality is the order. The subtype of neighbors of the designated root has the cardinality of its open neighborhood.",
+      "dependencies": "The target expresses the maximum directly by attainment and an upper bound. The cited lower bound results explain the first obligation.",
+      "hypotheses": "The root comes from the relevant family and the bounds concern precisely the partitions satisfying the global coalition conditions.",
+      "nonvacuity": "The existence conjunct supplies an attaining partition. The lower bound construction in the paper supplies such a partition for the twenty listed families.",
+      "quantifiers": "Each of the twenty conjuncts requires the conclusion for every legal choice of the strong child count and both collections of leaf counts.",
+      "scope_and_credit": "Conjecture 56 on page 29 belongs to the four authors of the cited version. The nearby Problem 55 concerns five other families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices belonging to the set already satisfy domination. Looplessness in each graph applies to the neighbor clause.",
+      "clause": "global-domination",
+      "conclusion": "A set globally dominates exactly when both domination clauses hold on that same set of vertices.",
+      "definitions": "The first predicate is vertex domination, and the second requires it for the graph and its native simple graph complement.",
+      "dependencies": "The adjacency relation is supplied by Mathlib SimpleGraph, including the native complement on the original vertex type.",
+      "hypotheses": "The two graphs have the same finite vertex type. Complement adjacency is the missing off-diagonal adjacency of the original simple graph.",
+      "nonvacuity": "The whole vertex set dominates both graphs by membership. The empty subset cannot dominate a nonempty host in these families.",
+      "quantifiers": "The predicate tests every vertex of the same vertex type in each graph. Each vertex outside the set must have a neighbor in that set.",
+      "scope_and_credit": "The graph and complement conventions and the domination definition are on pages 2 and 3 of Section 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons are permitted when they have a partner. The same eligible partner may serve several distinct blocks.",
+      "clause": "global-coalition-partition",
+      "conclusion": "The predicate asserts exactly a global coalition partition with a distinct partner for every nonempty block.",
+      "definitions": "Setoid.IsPartition excludes the empty block and gives unique block membership for each vertex. A coalition uses disjoint actual subsets.",
+      "dependencies": "This uses Setoid.IsPartition, set disjointness and union, and the just-defined global domination predicate.",
+      "hypotheses": "Both blocks individually fail global domination and their union must globally dominate the same host graph.",
+      "nonvacuity": "The open neighborhood together with the remaining singleton blocks provides the eligible example described in Lemma 38 for the source families.",
+      "quantifiers": "Each actual member of the partition has an existentially chosen other member of the same partition as a partner.",
+      "scope_and_credit": "Definitions 1 and 2 on page 3 give the coalition and partition predicates used by Conjecture 56.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton vertex sets contribute one block each. Sets of blocks exclude repeated copies by construction.",
+      "clause": "partition-cardinality",
+      "conclusion": "The counted quantity is the number of partition blocks that Definition 2 maximizes.",
+      "definitions": "The natural cardinality is that of the subtype of sets that belong to the proposed partition.",
+      "dependencies": "Mathlib Nat.card supplies the cardinality used for the finite subtype of actual blocks.",
+      "hypotheses": "The vertex type is finite, so its subsets form a finite type and the block subtype is finite as well.",
+      "nonvacuity": "The families have nonempty vertex sets with coalition partitions, so the maximum is taken over a nonempty collection of block counts.",
+      "quantifiers": "For any set of blocks that satisfies the partition predicate, the count applies to every actual block exactly once.",
+      "scope_and_credit": "Definition 2 on page 3 maximizes the cardinality of a global coalition partition in the host graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero count is used off the listed supports. If the child count is zero, the child leaf function has empty domain.",
+      "clause": "independent-family-parameters",
+      "conclusion": "Every permitted collection of counts gives a finite labeled representative with the specified center as its root.",
+      "definitions": "Core vertices, strong children, direct leaves and leaves of strong children occupy disjoint summands, with each leaf indexed by its parent and position.",
+      "dependencies": "The construction uses finite index types, parent-indexed sums and disjoint sums. Relabeling transports adjacency, domination and block cardinalities.",
+      "hypotheses": "The family predicate controls the number of children. Direct counts are positive exactly at the specified supports, and every strong child has a positive leaf count.",
+      "nonvacuity": "Every family has a permitted child count. Setting each required positive leaf count to one and all off-support counts to zero gives a permitted graph.",
+      "quantifiers": "The universal quantifiers independently range over a natural child count, one direct leaf count per core vertex, and one leaf count per strong child.",
+      "scope_and_credit": "The definition of a strong child and the dotted-line multiplicity convention appear in Section 5 on pages 17 and 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no extra center that edge case is empty. With an extra center, the triangle vertex at index zero is the named attachment vertex.",
+      "clause": "graph-edges-and-root",
+      "conclusion": "The symmetrized loopless adjacency gives the cycle and exactly the listed attachments with the intended designated root.",
+      "definitions": "The edge cases encode successive cycle vertices with wraparound, an extra center linked to cycle index zero, and the specified parent-attachment edges.",
+      "dependencies": "The construction uses SimpleGraph with symmetry and looplessness checked by the displayed proof fields.",
+      "hypotheses": "The uses have cycle length three, four or five and either zero or one extra center. Every strong child is attached to the chosen center.",
+      "nonvacuity": "The core vertices form a cycle. Each additional vertex attaches along a tree edge, giving a connected graph with exactly one cycle.",
+      "quantifiers": "For each allowed input, adjacency tests every pair of vertices in the one graph built from those parameters.",
+      "scope_and_credit": "Sections 5.1 through 5.3 and Figures 3 through 5 fix the cycle and root placement. The prose in Section 5.3 and Observation 49 supply the extra-center edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Family five has no direct leaves. A single strong child is permitted in every one of these six families.",
+      "clause": "five-cycle-families",
+      "conclusion": "All six five-cycle families numbered five through ten satisfy the same exact-maximum claim in their own designated graph.",
+      "definitions": "Cycle indices zero through four stand for a through e in order, and the root is a.",
+      "dependencies": "These conjuncts use the shared family constructor with no extra center and with the root at cycle index zero.",
+      "hypotheses": "The support sets in order are empty, a, e, a and e, b and e, and a together with b and e. Each family has at least one strong child.",
+      "nonvacuity": "One child with one leaf plus one leaf at each listed support gives a legal representative in each of the six families.",
+      "quantifiers": "Each of the six conjuncts applies independently to all allowed positive child counts and all compatible leaf assignments.",
+      "scope_and_credit": "Section 5.1 and Figure 3 on page 18 give the six families explicitly. Proposition 43 gives their common lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-child case of family four is explicit. Families seven through ten admit one strong child, and c has no leaves in any of the five.",
+      "clause": "four-cycle-families",
+      "conclusion": "Each of the five listed four-cycle families has the exact maximum stated for the designated root.",
+      "definitions": "Cycle indices zero through three stand for a through d in order, with a as root and c opposite the root.",
+      "dependencies": "These conjuncts use a four-cycle and no extra center, with distinct support predicates indexed by the labeled core.",
+      "hypotheses": "Family four has zero strong children and supports a, b and d. Families seven through ten have positive child count and supports d, a and d, b and d, and a together with b and d.",
+      "nonvacuity": "Choose one leaf per listed support, and choose one child with one leaf when the family allows children.",
+      "quantifiers": "Each listed four-cycle family independently quantifies over its allowed child count and all compatible leaf assignments.",
+      "scope_and_credit": "Section 5.2 and Figure 4 on pages 21 and 22 give the five inputs. Proposition 48 covers their lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One strong child is permitted. The middle family has no direct leaves at the center, and it has leaves at both other cycle vertices.",
+      "clause": "triangle-with-center-on-cycle",
+      "conclusion": "Each of the three families numbered seven through nine satisfies the exact-maximum obligation for its designated center.",
+      "definitions": "The triangle indices zero through two denote a, b and c, where a is the designated center.",
+      "dependencies": "All three clauses reuse the family constructor with a triangle and a center on that triangle.",
+      "hypotheses": "The direct-leaf supports are a and c, b and c, and all three triangle vertices, in family index order.",
+      "nonvacuity": "The minimum positive leaf counts and one strong child give an instance in each family, with distinct attached vertices.",
+      "quantifiers": "Every positive child count and every compatible assignment of leaf counts is considered in each of these three triangle families.",
+      "scope_and_credit": "Section 5.3 and Figure 5 on page 24 identify these three cases. Proposition 52 supplies their lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The counts exactly one and at least two are distinguished, and family twelve has no direct leaves. The edge from a to t is present as specified in the prose.",
+      "clause": "triangle-with-center-off-cycle",
+      "conclusion": "Every one of the six specified off-cycle center families satisfies the exact-maximum assertion using the neighborhood of a.",
+      "definitions": "The off-cycle core vertex at index three is a. The cycle vertex at index zero is t, and the other two cycle vertices have no attachments.",
+      "dependencies": "The family constructor with extra center count one provides the edge to cycle index zero and adds the prescribed leaves and children.",
+      "hypotheses": "In index order eleven, twelve, thirteen, fifteen, sixteen and seventeen, the child counts are exactly one, at least two, at least two, exactly one, at least two and at least two. The supports are a, empty, a, a and t, t, and a and t.",
+      "nonvacuity": "Take one or two children according to the minimum permitted count, and attach one leaf at every required parent to realize each case.",
+      "quantifiers": "Each of the six triangle cases applies to every permitted child count and every independent assignment of its specified leaf counts.",
+      "scope_and_credit": "Section 5.3 and Observation 49 on page 24 explicitly attach a to t. That textual specification supplies the edge omitted in the six drawings in Figure 5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8eab56bb2c33dba1b5f5b8b52986cbc06a3125e25f0584f3da0e9dd7d69e1b8b",
+  "repository": "lean4human/L4H-20261211-015429-4C9E-AnholcerUnicyclicGlobalCoalitionNumbers",
+  "reviewer_operation": "site-review-Y_cdcjm8IGAzxxpvQDoGi9yxe_EHXtKzll4904D00xw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the full equality of Conjecture 56, including the attaining partition and the universal bound on partition size. It covers the definitions on pages 2 and 3, the independent multiplicities and the designated root and support set in each family on pages 17 through 24. The adjacency between the off-cycle center and its triangle attachment follows the explicit text of Section 5.3 and Observation 49. The twenty displayed family instances are exactly those in the conjecture on page 29.",
+  "source_digest": "7fcb2c293b15a4f1e25d4454df0181ac02911a120f6e73703dbab50da16b897f",
+  "target_id": "proposition"
+}
